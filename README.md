@@ -1,48 +1,26 @@
-# 🍸 GV Happy Hours — Greenwich Village, NYC
+# Greenwich Village Happy Hours
 
-Map of the best happy hour spots in Greenwich Village, Manhattan with location-based proximity.
+A small map experiment for finding happy-hour spots around Greenwich Village. The point is not to build a universal nightlife database; it is to explore how a focused neighborhood dataset can become useful when it is paired with location and timing.
 
-## Features
+## What this explores
 
-- **Interactive Map** — Leaflet.js map with dark CARTO tiles centered on Greenwich Village
-- **15 Happy Hour Spots** — Curated from local NYC guides
-- **Proximity Sorting** — Enable your device location to sort spots by distance
-- **Spot Details** — Address, hours, deals, description, and distance for each spot
-- **Live Location** — Shows your position on the map with a 300m radius indicator
-- **Responsive** — Works on mobile and desktop
+- Leaflet maps and CARTO tiles
+- GeoJSON as a simple content/data layer
+- Browser geolocation and distance sorting
+- A mobile-friendly list/map relationship
+- Presenting deals as inspectable data instead of a vague recommendation feed
 
-## Tech Stack
+The current dataset lives in `data/happy-hours.json`. It is curated demo data, so check a venue directly before relying on hours or deals.
 
-- **HTML5 + CSS3 + Vanilla JS** — No build step required
-- **Leaflet.js** — Open-source map library (CDN)
-- **GeoJSON data** — `data/happy-hours.json` powers all spots
+## Run it
 
-## How to Run
-
-Simply serve the project directory (any static server works):
+No build step is required:
 
 ```bash
-# Python
-python -m http.server 8080
-
-# Node
-npx serve .
-
-# Then open http://localhost:8080
+python3 -m http.server 8080
+# open http://localhost:8080
 ```
 
-## Data
+## Next experiment
 
-Each spot in `data/happy-hours.json` contains:
-- `id`, `name`, `address`
-- `lat`, `lng` (WGS84)
-- `hours`, `deals[]`, `description`
-- `phone`, `instagram`
-
-## TODO
-
-- [ ] Deploy to GitHub Pages
-- [ ] Add OpenStreetMap tiles as fallback
-- [ ] Directions link to each spot (Google Maps / Apple Maps)
-- [ ] Filter by deal type / price range
-- [ ] Add photos for each spot
+The useful next step would be freshness: an update workflow for hours and deals, plus clear labels when a listing has not been checked recently.
